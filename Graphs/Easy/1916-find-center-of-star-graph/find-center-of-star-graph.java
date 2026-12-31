@@ -1,11 +1,21 @@
 class Solution {
     /**
-     * Approach : Using Graph + Indegrees Approach
+     * Approach II : Using Enumeration Approach
+     *
+     * TC : O(1)
+     * SC : O(1)
+     */
+    public int findCenter(int[][] edges) {
+        return edges[0][0] == edges[1][0] || edges[0][0] == edges[1][1] ? edges[0][0] : edges[0][1];
+    }
+
+    /**
+     * Approach I : Using Graph + Indegrees Approach
      *
      * TC : O(n) + O(n) ~ O(n)
      * SC : O(n)
      */
-    public int findCenter(int[][] edges) {
+    public int findCenterIndegrees(int[][] edges) {
         int n = edges.length;
         int[] indegrees = new int[n + 1]; // SC : O(n)
         for (int[] edge : edges) { // TC : O(n)
